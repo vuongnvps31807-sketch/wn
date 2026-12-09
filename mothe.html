@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mở thẻ ngân hàng | Siêu Tốc Vay</title>
+  <meta name="description" content="So sánh các ngân hàng cho phép mở thẻ tín dụng trực tuyến, hồ sơ đơn giản.">
+  <meta name="author" content="Siêu Tốc Vay">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:title" content="Mở thẻ ngân hàng | Siêu Tốc Vay">
+  <meta property="og:description" content="So sánh các ngân hàng cho phép mở thẻ tín dụng trực tuyến, hồ sơ đơn giản.">
+  <meta property="og:type" content="website">
+  <style>
+/* Siêu Tốc Vay — giao diện bám sát bản gốc */
+:root {
+  --bg: oklch(97.5% 0 0);
+  --fg: oklch(25% 0 0);
+  --card: #fff;
+  --muted: oklch(50% 0 0);
+  --border: oklch(91% 0 0);
+  --primary: oklch(67% .22 39);       /* cam thương hiệu */
+  --primary-strong: oklch(60% .21 38);
+  --hero-start: oklch(67% .24 35);
+  --hero-end: oklch(76% .18 53);
+  --sun: oklch(91% .18 96);
+  --money-first: oklch(73% .17 85);
+  --money-max: oklch(67% .22 39);
+  --heading: oklch(42% .12 248);
+  --footer-bg: oklch(18% 0 0);
+  --footer-text: oklch(70% 0 0);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  font-size: 16px; line-height: 1.5;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.container { width: min(1184px, 100% - 48px); margin-inline: auto; }
+.skip-link { position: absolute; left: 8px; top: -48px; background: var(--fg); color: #fff; padding: 8px 12px; border-radius: 6px; z-index: 100; }
+.skip-link:focus { top: 8px; }
+
+/* ---------- Nút ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background-color .2s, box-shadow .2s;
+}
+.btn-cta { background: var(--primary); color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08); align-self: center; min-width: 96px; }
+.btn-cta:hover { background: var(--primary-strong); }
+.btn-hero { background: #fff; color: var(--primary-strong); height: 40px; padding: 0 32px; border-radius: 8px; font-size: 14px; font-weight: 700; }
+.btn-hero:hover { box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+
+/* ---------- Đầu trang & hero ---------- */
+.top-band {
+  position: relative; color: #fff;
+  background: linear-gradient(165deg, var(--hero-start), var(--hero-end));
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 97% 91%, 53% 100%, 6% 100%, 3% 88%, 0 88%);
+}
+.site-header { position: relative; z-index: 20; }
+.header-inner {
+  height: 103px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-bottom: 1px solid rgb(255 255 255 / .55);
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 25px; font-weight: 700; }
+.brand-mark {
+  display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 auto;
+  border: 7px solid #fff; border-radius: 50%; font-size: 17px; font-weight: 700; line-height: 1;
+}
+.desktop-nav { display: none; gap: 72px; font-size: 12px; text-transform: uppercase; }
+.desktop-nav a { padding: 6px 2px; border-bottom: 2px solid transparent; }
+.desktop-nav a:hover { color: var(--sun); }
+.desktop-nav a[aria-current="page"] { color: var(--sun); border-bottom-color: var(--sun); }
+.menu-button {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -8px;
+  background: transparent; border: 0; color: #fff; cursor: pointer; border-radius: 8px;
+}
+.mobile-nav { display: flex; flex-direction: column; padding: 4px 0 12px; }
+.mobile-nav[hidden] { display: none; }
+.mobile-nav a { padding: 12px 4px; font-size: 14px; text-transform: uppercase; border-bottom: 1px solid rgb(255 255 255 / .25); }
+.mobile-nav a[aria-current="page"] { color: var(--sun); }
+
+.hero { height: 420px; padding-top: 28px; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+.eyebrow { font-size: 24px; font-weight: 400; }
+.eyebrow strong { color: var(--sun); font-weight: 400; }
+.hero h1 { font-size: 40px; font-weight: 400; line-height: 1.15; }
+.hero-list { display: flex; flex-direction: column; gap: 4px; font-size: 16px; padding-left: 17px; }
+.hero-copy .btn-hero { margin-top: 2px; }
+
+/* ---------- Tab loại khoản vay ---------- */
+.catalog { margin-top: -4px; position: relative; z-index: 2; }
+.loan-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 20px; }
+.loan-types a {
+  display: flex; align-items: center; gap: 22px; height: 135px; padding: 20px;
+  background: var(--card); border-radius: 8px; color: var(--muted); font-size: 16px;
+  transition: box-shadow .2s;
+}
+.loan-types a:hover, .loan-types a[aria-current="page"] { box-shadow: 0 4px 20px oklch(67% .22 39 / .4); color: var(--fg); }
+.lt-icon {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 86px; height: 86px; border-radius: 50%; background: var(--primary); color: #fff;
+}
+.lt-icon svg { width: 36px; height: 36px; }
+
+/* ---------- Thẻ sản phẩm ---------- */
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.loan-card {
+  background: var(--card); border-radius: 8px; padding: 25px 25px 20px;
+  display: flex; flex-direction: column; min-width: 0; transition: box-shadow .2s;
+}
+.loan-card:hover { box-shadow: 0 4px 20px oklch(67% .22 39 / .4); }
+.product-image-link { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; }
+.product-image-link img { width: 100%; height: 100%; object-fit: cover; }
+.loan-card h2 { font-size: 14px; font-weight: 400; line-height: 1.4; margin: 10px 0 14px; min-height: 2.8em; }
+.amount {
+  position: relative; height: 43px; margin-bottom: 12px; padding: 9px 11px 5px;
+  border: 1px solid; border-radius: 8px; display: flex; align-items: center;
+}
+.amount-first { border-color: var(--money-first); }
+.amount-max { border-color: var(--money-max); }
+.amount-label {
+  position: absolute; top: -9px; left: 12px; background: var(--card);
+  padding: 0 4px; font-size: 12px; color: var(--muted); white-space: nowrap;
+}
+.amount strong { font-size: 14px; font-weight: 700; word-break: break-word; }
+.age { font-size: 12px; color: var(--muted); margin: 4px 0 13px; }
+.loan-card .btn-cta { margin-top: auto; }
+
+.empty-state, .note { background: var(--card); border-radius: 8px; padding: 24px; color: var(--muted); margin-top: 12px; }
+.empty-state strong { color: var(--fg); font-weight: 700; }
+.empty-state a, .note a { color: var(--primary-strong); text-decoration: underline; }
+.note { font-size: 14px; }
+
+/* ---------- Hướng dẫn ---------- */
+.guide { padding: 60px 0 80px; }
+.guide h2, .payment h2, .information h2 { text-align: center; font-size: 30px; font-weight: 400; line-height: 1.3; }
+.guide h2 span { color: var(--primary); }
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 36px; align-items: center; }
+.steps { display: flex; flex-direction: column; gap: 28px; }
+.steps li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; }
+.steps img { width: 75px; height: 75px; }
+.steps a { color: var(--primary-strong); text-decoration: underline; }
+.guide-art { width: 100%; max-width: 520px; justify-self: center; }
+
+/* ---------- Thanh toán ---------- */
+.payment {
+  background: linear-gradient(110deg, var(--hero-start), oklch(81% .12 70));
+  color: #fff; padding: 36px 0 46px;
+}
+.payment h2 { margin-bottom: 28px; }
+.payment-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.payment-list > div { display: flex; align-items: center; gap: 18px; font-size: 16px; }
+.payment-list img { width: 96px; height: 96px; flex: 0 0 auto; }
+
+/* ---------- Thông tin thêm ---------- */
+.information { padding: 18px 0 40px; }
+.information h2 { color: var(--heading); margin-bottom: 20px; }
+.info-images { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.info-images img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
+.info-copy { border: 1px solid var(--primary); border-radius: 8px; margin-top: 18px; padding: 28px 35px; font-size: 14px; line-height: 1.6; background: var(--card); }
+.info-copy strong { display: block; font-size: 16px; margin-bottom: 6px; }
+.info-copy p + p { margin-top: 14px; }
+
+/* ---------- Chân trang ---------- */
+.site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 28px 0; }
+.footer-inner { display: flex; flex-direction: column; gap: 14px; }
+.footer-brand { display: flex; align-items: center; gap: 24px; }
+.footer-brand .brand { color: #fff; font-size: 22px; padding-right: 24px; border-right: 1px solid var(--footer-text); }
+.footer-brand p { font-size: 13px; line-height: 1.6; }
+.site-footer small { font-size: 13px; }
+
+/* ---------- Đáp ứng màn hình ---------- */
+@media (max-width: 959px) {
+  .menu-button { display: inline-grid; }
+  .desktop-nav { display: none; }
+  .header-inner { height: 84px; }
+  .brand { font-size: 22px; }
+  .hero { height: auto; padding-bottom: 72px; }
+  .hero h1 { font-size: 32px; }
+  .eyebrow { font-size: 20px; }
+  .hero-list { font-size: 15px; }
+  .loan-types { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .loan-types a { flex-direction: column; justify-content: center; gap: 10px; height: auto; min-height: 150px; padding: 16px 8px; text-align: center; font-size: 13px; }
+  .lt-icon { width: 68px; height: 68px; }
+  .lt-icon svg { width: 30px; height: 30px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .loan-card { padding: 10px; }
+  .loan-card h2 { font-size: 13px; min-height: 0; }
+  .amount { height: 42px; }
+  .amount strong { font-size: 13px; }
+  .guide-grid, .payment-list { grid-template-columns: 1fr; }
+  .info-images { grid-template-columns: 1fr; }
+  .info-copy { padding: 18px; }
+  .footer-brand { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-brand .brand { border-right: 0; padding-right: 0; }
+}
+@media (min-width: 960px) {
+  .desktop-nav { display: flex; }
+  .menu-button { display: none; }
+  .mobile-nav { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+  <div class="top-band">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Siêu Tốc Vay - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">$</span><strong>Siêu Tốc Vay</strong>
+      </a>
+      <nav class="desktop-nav" aria-label="Điều hướng chính"><a href="index.html">VAY TÍN CHẤP</a><a href="vaythechap.html">VAY THẾ CHẤP</a><a href="mothe.html" aria-current="page">MỞ THẺ NGÂN HÀNG</a><a href="#cac-buoc-vay">CÁC BƯỚC VAY</a></nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động" hidden><a href="index.html">VAY TÍN CHẤP</a><a href="vaythechap.html">VAY THẾ CHẤP</a><a href="mothe.html" aria-current="page">MỞ THẺ NGÂN HÀNG</a><a href="#cac-buoc-vay">CÁC BƯỚC VAY</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <p class="eyebrow">Các ứng dụng <strong>TÀI CHÍNH</strong></p>
+        <h1 id="hero-title">MỞ THẺ NGÂN HÀNG</h1>
+        <ul class="hero-list"><li>Đăng ký trực tuyến</li><li>Hồ sơ đơn giản</li><li>So sánh điều kiện rõ ràng</li></ul>
+        <a class="btn btn-hero" href="#danh-sach">VAY NGAY</a>
+      </div>
+    </section>
+  </div>
+
+    <section class="catalog container" id="danh-sach">
+      <nav class="loan-types" aria-label="Loại khoản vay"><a href="index.html"><span class="lt-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"/><path d="M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21"/></svg></span>Vay tín chấp</a><a href="vaythechap.html"><span class="lt-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>Vay thế chấp</a><a href="mothe.html" aria-current="page" class="active"><span class="lt-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Mở thẻ - Vay trả góp</a></nav>
+      <div class="product-grid">
+        <article class="loan-card">
+          <a class="product-image-link" data-link="hdbank" target="_blank" rel="sponsored noopener noreferrer" aria-label="Xem chi tiết HDBank - Mở thẻ tín dụng">
+            <img data-img="hdbank" src="images/hdbank.webp" alt="HDBank - Mở thẻ tín dụng" width="320" height="320" loading="lazy" decoding="async">
+          </a>
+          <h2>HDBank - Mở thẻ tín dụng</h2>
+          <div class="amount amount-first"><span class="amount-label">Khoản vay đầu:</span><strong>Đang cập nhật</strong></div>
+          <div class="amount amount-max"><span class="amount-label">Khoản vay tối đa:</span><strong>Đang cập nhật</strong></div>
+          <p class="age">Độ tuổi: Đang cập nhật</p>
+          <a class="btn btn-cta" data-link="hdbank" target="_blank" rel="sponsored noopener noreferrer" aria-label="Vay ngay với HDBank - Mở thẻ tín dụng">VAY NGAY</a>
+        </article></div>
+      <p class="note">Chúng tôi sẽ bổ sung thêm ngân hàng mở thẻ trong thời gian tới.</p>
+    </section>
+
+    <section class="guide container" id="cac-buoc-vay" aria-labelledby="guide-title">
+      <h2 id="guide-title">Hướng dẫn các bước đơn giản để <span>VAY NHANH</span></h2>
+      <div class="guide-grid">
+        <ol class="steps">
+          <li><img data-img="buoc-1" src="images/buoc-1.webp" alt="" width="75" height="75" loading="lazy" decoding="async"><p><strong>Bước 1:</strong> Chọn ứng dụng vay phù hợp với bạn trong <a href="index.html#danh-sach">danh sách vay tín chấp</a>.</p></li>
+          <li><img data-img="buoc-2" src="images/buoc-2.webp" alt="" width="75" height="75" loading="lazy" decoding="async"><p><strong>Bước 2:</strong> Điền vào đơn đăng ký vay những thông tin cần thiết.</p></li>
+          <li><img data-img="buoc-3" src="images/buoc-3.webp" alt="" width="75" height="75" loading="lazy" decoding="async"><p><strong>Bước 3:</strong> Vay thành công và nhận tiền.</p></li>
+        </ol>
+        <img data-img="guide-art" src="images/guide-art.webp" alt="Nhận khoản vay nhanh" width="800" height="800" loading="lazy" decoding="async" class="guide-art">
+      </div>
+    </section>
+
+    <section class="payment" id="thanh-toan" aria-labelledby="payment-title">
+      <div class="container">
+        <h2 id="payment-title">Cách thanh toán khoản vay</h2>
+        <div class="payment-list">
+          <div><img data-img="thanhtoan-internet-banking" src="images/thanhtoan-internet-banking.webp" alt="" width="130" height="130" loading="lazy" decoding="async"><p>Thanh toán trực tiếp qua ứng dụng internet banking</p></div>
+          <div><img data-img="thanhtoan-ngan-hang" src="images/thanhtoan-ngan-hang.webp" alt="" width="130" height="130" loading="lazy" decoding="async"><p>Thanh toán trực tiếp tại các ngân hàng</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="information container" id="thong-tin" aria-labelledby="info-title">
+      <h2 id="info-title">Thông tin thêm</h2>
+      <div class="info-images">
+        <img data-img="info-app-la-gi" src="images/info-app-la-gi.webp" alt="Ứng dụng vay tiền là gì" width="774" height="538" loading="lazy" decoding="async">
+        <img data-img="info-vay-dien-thoai" src="images/info-vay-dien-thoai.webp" alt="Vay trên điện thoại" width="774" height="538" loading="lazy" decoding="async">
+        <img data-img="info-vay-online" src="images/info-vay-online.webp" alt="Vay tiền online" width="774" height="538" loading="lazy" decoding="async">
+      </div>
+      <div class="info-copy">
+        <strong>App - Ứng dụng vay tiền là gì?</strong>
+        <p>Những công ty hoặc tổ chức tài chính thường lập các ứng dụng trên di động làm công cụ để tiếp cận khách hàng. Vay tiền qua app được hiểu là hình thức cho vay tiền online thông qua thiết bị di động của bạn. Chỉ cần có điện thoại, khách hàng có thể tải các app vay tiền rồi đăng ký hồ sơ online, các công ty hoặc tổ chức tài chính sẽ tiếp nhận đơn và xử lý trên hệ thống.</p>
+        <p>Với hình thức đăng ký vay này, bạn không cần đến trực tiếp ngân hàng hay tổ chức tài chính. Chỉ cần ở nhà và sử dụng điện thoại thông minh có kết nối internet, bạn đã có thể đăng ký vay với thủ tục, giấy tờ không quá khắt khe. Thông thường chỉ cần CCCD (hoặc CMND) là có thể đăng ký.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Siêu Tốc Vay - Lên đầu trang"><span class="brand-mark" aria-hidden="true">$</span><strong>Siêu Tốc Vay</strong></a>
+        <p>Chúng tôi không phải đơn vị cung cấp cho vay và không phát hành các khoản vay. Chúng tôi giúp người dùng so sánh và lựa chọn đối tác vay uy tín, phù hợp với nhu cầu với các sản phẩm tài chính đa dạng.</p>
+      </div>
+      <small>© 2026 Siêu Tốc Vay. Bảo lưu mọi quyền.</small>
+    </div>
+  </footer>
+
+  <script>
+/* ==========================================================================
+   CẤU HÌNH — chỉnh link chuyển hướng và link ảnh ở đây
+   ========================================================================== */
+const CONFIG = {
+  // Link chuyển hướng (affiliate) theo từng sản phẩm. Dán URL mới vào dấu nháy.
+  links: {
+    agovay: "https://click.adpia.vn/tracking.php?m=agovay&a=A100107845&l=6868&tu=",
+    aoao: "https://click.adpia.vn/tracking.php?m=aoao&a=A100107845&l=6868&tu=",
+    cashspace: "https://click.adpia.vn/tracking.php?m=cashspace&a=A100107845&l=6868&tu=",
+    credify: "https://click.adpia.vn/tracking.php?m=credify&a=A100107845&l=6868&tu=",
+    credilo: "https://click.adpia.vn/tracking.php?m=credilo&a=A100107845&l=6868&tu=",
+    creditnice: "https://click.adpia.vn/tracking.php?m=creditnice&a=A100107845&l=6868&tu=",
+    credy: "https://click.adpia.vn/tracking.php?m=credy&a=A100107845&l=6868&tu=",
+    crezu: "https://click.adpia.vn/tracking.php?m=crezu&a=A100107845&l=6868&tu=",
+    fagocredit: "https://click.adpia.vn/tracking.php?m=fagocredit&a=A100107845&l=6868&tu=",
+    finpug: "https://click.adpia.vn/tracking.php?m=finpug&a=A100107845&l=6868&tu=",
+    hdbank: "https://click.adpia.vn/tracking.php?m=hdbank&a=A100107845&l=6868&tu=",
+    letocredit: "https://click.adpia.vn/tracking.php?m=letocredit&a=A100107845&l=6868&tu=",
+    lottefinance: "https://click.adpia.vn/tracking.php?m=lottefinance&a=A100107845&l=6868&tu=",
+    mauthechap: "https://example.com/san-pham-mau",
+    moneyveo: "https://click.adpia.vn/tracking.php?m=moneyveo&a=A100107845&l=6868&tu=",
+    navacash: "https://click.adpia.vn/tracking.php?m=navacash&a=A100107845&l=6868&tu=",
+    pesoredee: "https://click.adpia.vn/tracking.php?m=pesoredee&a=A100107845&l=6868&tu=",
+    soscredit: "https://click.adpia.vn/tracking.php?m=soscredit&a=A100107845&l=6868&tu=",
+    vaymeo: "https://click.adpia.vn/tracking.php?m=vaymeo&a=A100107845&l=6868&tu=",
+    vaymini: "https://click.adpia.vn/tracking.php?m=vaymini&a=A100107845&l=6868&tu=",
+    vayvnd: "https://click.adpia.vn/tracking.php?m=vayvnd&a=A100107845&l=6868&tu=",
+  },
+  // Ảnh mặc định lấy từ thư mục images/ cạnh file HTML. Điền link online ở đây nếu muốn thay ảnh.
+  // Ví dụ: "logo-creditnice": "https://domain-cua-ban.com/logo-creditnice.webp",
+  imageUrls: {
+  },
+};
+
+(function () {
+  var btn = document.querySelector('.menu-button');
+  var nav = document.getElementById('mobile-nav');
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    nav.hidden = !open;
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+  nav.addEventListener('click', function (ev) { if (ev.target.tagName === 'A') setOpen(false); });
+  window.matchMedia('(min-width: 960px)').addEventListener('change', function (ev) { if (ev.matches) setOpen(false); });
+})();
+
+  </script>
+  <script>
+// Gắn link và ảnh từ CONFIG vào trang
+(function () {
+  document.querySelectorAll('[data-link]').forEach(function (a) {
+    var url = CONFIG.links[a.dataset.link];
+    if (url) { a.href = url; }
+    else { a.href = '#'; a.title = 'Chưa có link: ' + a.dataset.link; }
+  });
+  document.querySelectorAll('img[data-img]').forEach(function (i) {
+    var src = CONFIG.imageUrls[i.dataset.img];
+    if (src) { i.src = src; }
+  });
+})();
+  </script>
+</body>
+</html>
